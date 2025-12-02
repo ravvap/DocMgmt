@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: Document Management
+  main:
+      allow-bean-definition-overriding: true
+  datasource:
+    url: jdbc:postgresql://fdic-prototype-db.postgres.database.azure.com:5432/postgres?sslmode=require&currentSchema=fdic_schema
+    username: fdic_db_usr
+    password: Welcome2fdictip
+    driver-class-name: org.postgresql.Driver
+  content:
+    fs:
+      filesystem-root: src/main/java
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    properties:
+      hibernate:
+        enable_lazy_load_no_trans: true
+        jdbc:
+          lob:
+            non_contextual_creation: true
+        default_schema: fdic_schema
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  jackson:
+    serialization:
+      fail-on-empty-beans: false
+app:
+  azure:
+    connection-string: "${AZURE_STORAGE_CONNECTION_STRING:}" 
+    use-managed-identity: false
+    container-name: docmgmt-files
